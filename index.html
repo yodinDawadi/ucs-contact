@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UCSCCT — Contact</title>
+<meta name="description" content="Contact information for UCSCCT" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pitch: #1B4332;
+    --pitch-dark: #123024;
+    --cream: #F6F1E4;
+    --ball: #A3352A;
+    --gold: #C9A22A;
+    --ink: #1E2420;
+    --line: rgba(30,36,32,0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body{
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 119px, rgba(27,67,50,0.035) 120px);
+  }
+
+  .card{
+    width: 100%;
+    max-width: 620px;
+    background: #FFFDF7;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -25px rgba(18,48,36,0.35);
+  }
+
+  .card__seam{
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--ball) 0 14px,
+      #FFFDF7 14px 26px
+    );
+  }
+
+  header{
+    background: var(--pitch);
+    background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.06), transparent 45%);
+    color: var(--cream);
+    padding: 44px 40px 36px;
+    position: relative;
+  }
+
+  .eyebrow{
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .eyebrow::before{
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
+  }
+
+  h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: clamp(34px, 6vw, 46px);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  header p{
+    margin-top: 12px;
+    font-size: 15px;
+    color: rgba(246,241,228,0.72);
+    max-width: 34ch;
+  }
+
+  ul.contacts{
+    list-style: none;
+  }
+
+  .contacts li{
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contacts li:last-child{
+    border-bottom: none;
+  }
+
+  .row{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 40px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: background 0.15s ease, padding-left 0.15s ease;
+  }
+
+  .row:hover{
+    background: rgba(163,53,42,0.05);
+    padding-left: 46px;
+  }
+
+  .row__icon{
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--pitch);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .row__icon svg{
+    width: 18px;
+    height: 18px;
+    stroke: var(--cream);
+    fill: none;
+  }
+
+  .row__text{
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .row__label{
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(30,36,32,0.5);
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+
+  .row__value{
+    font-size: 16px;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .row__arrow{
+    flex: 0 0 auto;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    color: var(--ball);
+    font-size: 18px;
+  }
+
+  .row:hover .row__arrow{
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  footer{
+    padding: 22px 40px 30px;
+    font-size: 12px;
+    color: rgba(30,36,32,0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  footer .dot{
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-right: 8px;
+  }
+
+  @media (max-width: 480px){
+    header{ padding: 36px 24px 28px; }
+    .row{ padding: 20px 24px; gap: 14px; }
+    .row:hover{ padding-left: 28px; }
+    footer{ padding: 20px 24px 26px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card__seam"></div>
+
+    <header>
+      <div class="eyebrow">UCSCCT · Club Contact</div>
+      <h1>Get in touch</h1>
+      <p>Reach the team directly through any of the channels below.</p>
+    </header>
+
+    <ul class="contacts">
+
+      <li>
+        <a class="row" href="tel:9805528550">
+          <span class="row__icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="row__text">
+            <span class="row__label">Phone</span>
+            <span class="row__value">980-552-8550</span>
+          </span>
+          <span class="row__arrow">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="row" href="tel:9762911007">
+          <span class="row__icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="row__text">
+            <span class="row__label">Phone (alt)</span>
+            <span class="row__value">976-291-1007</span>
+          </span>
+          <span class="row__arrow">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="row" href="mailto:ucscct001@gmail.com">
+          <span class="row__icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+          </span>
+          <span class="row__text">
+            <span class="row__label">Email</span>
+            <span class="row__value">ucscct001@gmail.com</span>
+          </span>
+          <span class="row__arrow">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="row" href="https://www.linkedin.com/company/104592827" target="_blank" rel="noopener noreferrer">
+          <span class="row__icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </span>
+          <span class="row__text">
+            <span class="row__label">LinkedIn</span>
+            <span class="row__value">linkedin.com/company/104592827</span>
+          </span>
+          <span class="row__arrow">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="row" href="https://www.facebook.com/ucscct" target="_blank" rel="noopener noreferrer">
+          <span class="row__icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </span>
+          <span class="row__text">
+            <span class="row__label">Facebook</span>
+            <span class="row__value">facebook.com/ucscct</span>
+          </span>
+          <span class="row__arrow">→</span>
+        </a>
+      </li>
+
+      <li>
+        <a class="row" href="https://ucs-xi.vercel.app/#contact" target="_blank" rel="noopener noreferrer">
+          <span class="row__icon">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
+          <span class="row__text">
+            <span class="row__label">Website</span>
+            <span class="row__value">ucs-xi.vercel.app</span>
+          </span>
+          <span class="row__arrow">→</span>
+        </a>
+      </li>
+
+    </ul>
+
+    <footer>
+      <span><span class="dot"></span>UCSCCT</span>
+      <span id="year"></span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
